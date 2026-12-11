@@ -1,38 +1,53 @@
 ---
 name: Bug report
 about: Report a reproducible issue in CacheFlow
-title: ""
+title: "[Bug]: "
 labels: bug
 assignees: ""
 ---
 
 ## Summary
 
-Describe the bug briefly.
+Describe the bug briefly (1-2 sentences).
 
-## Reproduction
+## Reproduction Steps
 
-Provide the exact command or workflow used.
+Provide the exact command or minimal workflow that triggers the issue.
 
 ```bash
+# Exact command that fails
 cacheflow ...
 ```
 
-## Expected behavior
+If applicable, include a minimal fixture/repository that reproduces the issue.
+
+## Expected Behavior
 
 What should have happened?
 
-## Actual behavior
+## Actual Behavior
 
-What happened instead?
+What happened instead? Include error messages, stack traces, or incorrect output.
 
 ## Environment
 
-- OS:
-- Python version:
-- CacheFlow version:
-- Installed extras:
+| Property | Value |
+|----------|-------|
+| OS | (e.g., Ubuntu 22.04, macOS 14, Windows 11) |
+| Python Version | (e.g., 3.12.3) |
+| CacheFlow Version | (run `cacheflow --version`) |
+| Installed Extras | (e.g., `pip list \| grep cacheflow`, or `[dev]`, `[bench]`, `[gpu]`) |
+| AKV/SGLang Server | (version if applicable, or "offline mode") |
 
-## Additional context
+## Additional Context
 
-Logs, screenshots, or traces that help explain the problem.
+- Logs (attach `trace.jsonl` if relevant)
+- Screenshots
+- Related issues or PRs
+- Any workaround you've found
+
+## Checklist
+
+- [ ] I have searched existing issues for duplicates
+- [ ] I have tested with the latest `main` branch
+- [ ] I have provided a minimal reproduction case

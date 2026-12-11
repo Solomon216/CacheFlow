@@ -1,154 +1,139 @@
 # CacheFlow
 
-CacheFlow is a Python runtime for deterministic, auditable execution of long-running AI workflows. It combines deterministic DAG orchestration, append-only message history, checkpoint/replay, cache-policy control, and reproducible benchmarking.
+[![Python Version](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/downloads/)
+[![License](https://img.shields.io/badge/license-Apache%202.0-green.svg)](LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/cacheflow.svg)](https://pypi.org/project/cacheflow/)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/Solomon216/CacheFlow/ci.yml?branch=main)](https://github.com/Solomon216/CacheFlow/actions)
+[![Code Coverage](https://img.shields.io/codecov/c/github/Solomon216/CacheFlow)](https://codecov.io/gh/Solomon216/CacheFlow)
+[![Stars](https://img.shields.io/github/stars/Solomon216/CacheFlow?style=social)](https://github.com/Solomon216/CacheFlow/stargazers)
+[![Forks](https://img.shields.io/github/forks/Solomon216/CacheFlow?style=social)](https://github.com/Solomon216/CacheFlow/fork)
 
-The project is designed for workflows such as repository investigation, database incident analysis, and controlled cache-policy evaluation. It helps keep tool-using agents reproducible and traceable without losing the full execution history.
+**CacheFlow** is a Python runtime for **deterministic, auditable execution of long-running AI workflows** with **AKV-aware KV-cache management**, checkpointing, replay, and benchmark-driven evaluation.
 
-## Why CacheFlow?
+> **Key Differentiator**: Unlike traditional agent frameworks, CacheFlow enforces deterministic DAG execution order, protects critical messages from cache eviction, and provides full checkpoint/replay capability — making AI workflows reproducible, traceable, and cost-efficient.
 
-Long-running agent workflows often accumulate large context windows, repeated tool operations, and hard-to-reason-about state transitions. CacheFlow addresses this by:
+## 🎯 What Problems Does CacheFlow Solve?
 
-- enforcing deterministic execution order through a DAG
-- preserving append-only message history for traceability
-- protecting key messages from being dropped by cache policy
-- storing workflow state in checkpoints for resume/replay
-- generating benchmark summaries for comparison and regression tracking
+| Pain Point | CacheFlow Solution |
+|------------|-------------------|
+| 🔄 **Non-deterministic agent execution** | Enforced DAG scheduling with validated execution order |
+| 💾 **KV-cache bloat & cost explosion** | AKV-aware cache policies with protected message retention |
+| 🔁 **Inability to resume interrupted workflows** | Atomic checkpoints at every boundary with full state restore |
+| 📊 **No reproducible benchmarking** | Built-in benchmark framework with synthetic & real workloads |
+| 🔍 **Lost execution history & audit trail** | Append-only message tracking + trace.jsonl for full replay |
 
-## Features
-
-- Deterministic DAG scheduling and validation
-- Structured workflow state and execution metadata
-- Append-only message tracking with protected-message handling
-- Cache operation planning and replay-safe state management
-- Offline and mock-compatible execution for local validation
-- Benchmark and database-incident reporting commands
-
-## Project status
-
-This repository is a working open-source baseline for deterministic AI workflow execution. It is suitable for GitHub publication, local experimentation, and further extension, while still being intentionally focused on reproducibility and traceability over production-scale deployment complexity.
-
-## Installation
-
-Requirements:
-
-- Python 3.12+
-- pip
-
-Install from the repository root:
+## 🚀 Quick Start
 
 ```bash
-python -m pip install -e .
-```
+# Install
+pip install -e .
 
-## Quick start
-
-Validate the built-in workflow:
-
-```bash
+# Validate built-in vulnerability triage workflow
 cacheflow validate --workflow vulntriage
-```
 
-Run the demo workflow with the local fixture repo:
-
-```bash
+# Run demo on fixture repository
 cacheflow run \
   --workflow vulntriage \
   --repo ./fixtures/demo_repo \
   --commit HEAD \
   --advisories ./fixtures/advisories.json \
   --out ./artifacts/run-001
-```
 
-Inspect the generated artifacts:
-
-```bash
+# Inspect results
 cacheflow inspect-run ./artifacts/run-001
 cat ./artifacts/run-001/trace.jsonl
 ```
 
-Run the offline test command:
+## ✨ Core Features
+
+- **🎯 Deterministic DAG Orchestration** — Execution order fixed by code, not LLM decisions
+- **🛡️ AKV Cache Policy Control** — Explicit `drop_message`/`reposition` with protected evidence
+- **⏪ Checkpoint & Replay** — Resume from any boundary; duplicate side-effect prevention
+- **📈 Benchmark Framework** — Synthetic trajectories, VulnTriage fixtures, recovery workloads
+- **🔌 Offline-First Development** — Full validation without GPU/AKV server
+- **📋 Structured Outputs** — Markdown reports, JSON traces, CSV aggregates
+
+## 📦 Use Cases
+
+| Workflow | Description | Status |
+|----------|-------------|--------|
+| **VulnTriage** | Repository vulnerability investigation with deterministic file tools | ✅ Implemented |
+| **DB Incident Analysis** | Read-only SQL/ETL pipeline investigation | 🧪 Experimental |
+| **Long-Running Agent Workflows** | Checkpoint/resume for interrupted multi-step tasks | ✅ Implemented |
+| **KV-Cache Policy Evaluation** | Compare cache policies (B0 vs B2) with real metrics | ✅ Implemented |
+
+## 🏗️ Architecture
+
+```
+┌─────────────────┐     ┌──────────────────────┐
+│   DAG Engine    │ ──▶ │  Workflow State      │
+│  (Deterministic)│     │  Checkpoint/Replay   │
+└────────┬────────┘     └──────────┬───────────┘
+         │                         │
+         ▼                         ▼
+┌─────────────────┐     ┌──────────────────────┐
+│ Tool Execution  │ ──▶ │  Cache Decision      │
+│ (Repository)    │     │  Logic (AKV)         │
+└────────┬────────┘     └──────────┬───────────┘
+         │                         │
+         ▼                         ▼
+┌─────────────────┐     ┌──────────────────────┐
+│  Trace Logger   │     │  Benchmark/Reports   │
+└─────────────────┘     └──────────────────────┘
+```
+
+## 📚 Documentation
+
+| Guide | Description |
+|-------|-------------|
+| [Getting Started](docs/getting-started.md) | Installation, first demo, troubleshooting |
+| [Capabilities](docs/capabilities.md) | Implemented/experimental/pending features |
+| [Architecture](docs/architecture.md) | System design and component interactions |
+| [Checkpoint & Replay](docs/checkpoint-and-replay.md) | State persistence and resume mechanics |
+| [AKV Integration](docs/akv-integration.md) | Cache policy configuration and metrics |
+| [Use Cases](docs/use-cases.md) | Detailed workflow scenarios |
+
+## 🛠️ CLI Reference
 
 ```bash
-cacheflow test-offline
+cacheflow --help                           # Show all commands
+cacheflow validate --workflow vulntriage   # Validate workflow DAG
+cacheflow run --workflow vulntriage \      # Execute workflow
+  --repo <path> --commit <sha> \
+  --advisories <path> --out <dir>
+cacheflow resume --checkpoint <path>       # Resume from checkpoint
+cacheflow benchmark --config <path> \      # Run benchmarks
+  --out <dir>
+cacheflow analyze-db --schema <schema> \   # DB incident analysis
+  --connection <conn-str> --out <dir>
+cacheflow inspect-run <run-dir>            # Inspect artifacts
+cacheflow capabilities                     # List registered workflows
 ```
 
-## Benchmarking
+## 🤝 Contributing
 
-Generate a deterministic synthetic benchmark set:
+Contributions welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on:
+- Code style and testing requirements
+- Adding new workflows or cache policies
+- Benchmark workload contributions
+- Documentation improvements
 
-```bash
-cacheflow benchmark \
-  --config benchmarks/workloads/synthetic.yaml \
-  --out benchmarks/results
-```
+## 🔒 Security
 
-The benchmark command produces a summary JSON and CSV report under the output directory.
+See [SECURITY.md](SECURITY.md) for vulnerability reporting. We take security seriously.
 
-## Database incident workflow
+## 📄 License
 
-Run an offline read-only database inspection example:
+Apache 2.0 — see [LICENSE](LICENSE) for details.
 
-```bash
-cacheflow analyze-db \
-  --schema demo \
-  --connection "sqlite:///:memory:" \
-  --out ./artifacts/db-demo
-```
+## 🌟 Support CacheFlow
 
-This emits a JSON/Markdown report that can be used for local incident walkthroughs and validation.
+If you find CacheFlow useful, please consider:
+- ⭐ **Starring** this repository
+- 🍴 **Forking** for your own experiments
+- 🐛 **Reporting issues** or requesting features
+- 📝 **Contributing** code, docs, or benchmarks
 
-## Architecture overview
+---
 
-```text
-+--------------------+      +------------------------+
-| DAG engine         | ---> | Workflow state         |
-| deterministic      |      | checkpoint/replay      |
-+--------------------+      +------------------------+
-          |                               |
-          v                               v
-+--------------------+      +------------------------+
-| Tool execution     | ---> | Cache decision logic   |
-| repository tools   |      | protected message ops  |
-+--------------------+      +------------------------+
-          |                               |
-          v                               v
-+--------------------+      +------------------------+
-| Trace logger       |      | Benchmark / reports    |
-+--------------------+      +------------------------+
-```
-
-## Documentation
-
-- [Getting started guide](docs/getting-started.md)
-- [Capabilities map](docs/capabilities.md)
-- [Architecture overview](docs/architecture.md)
-- [Checkpoint and replay](docs/checkpoint-and-replay.md)
-- [AKV integration notes](docs/akv-integration.md)
-- [Use cases](docs/use-cases.md)
-
-## CLI reference
-
-Common commands:
-
-```bash
-cacheflow --help
-cacheflow validate --workflow vulntriage
-cacheflow run --workflow vulntriage --repo <path> --commit <sha> --advisories <path> --out <dir>
-cacheflow resume --checkpoint <path>
-cacheflow benchmark --config <path> --out <dir>
-cacheflow analyze-db --schema <schema> --connection <connection-string> --out <dir>
-cacheflow inspect-run <run-dir>
-cacheflow capabilities
-```
-
-## Contributing
-
-Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a PR.
-
-## Security
-
-Please review [SECURITY.md](SECURITY.md) for vulnerability reporting instructions.
-
-## License
-
-This project is licensed under the Apache 2.0 License. See [LICENSE](LICENSE).
+**Keywords**: `dag` `agent` `akv` `kv-cache` `deterministic` `checkpoint` `replay` `benchmark` `ai-workflow` `orchestration` `vulnerability-triage` `database-incident` `sglang`

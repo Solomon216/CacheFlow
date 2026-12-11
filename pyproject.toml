@@ -5,17 +5,46 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cacheflow"
 version = "0.1.0"
-description = "Deterministic agent execution runtime with AKV KV-cache management"
+description = "Deterministic AI workflow runtime with AKV KV-cache management, checkpointing, replay, and benchmarking"
 readme = "README.md"
 requires-python = ">=3.12"
 license = {text = "Apache-2.0"}
 authors = [{name = "CacheFlow Contributors"}]
-keywords = ["dag", "agent", "akv", "kv-cache", "deterministic", "checkpoint"]
+maintainers = [
+    {name = "Solomon216", url = "https://github.com/Solomon216"}
+]
+keywords = [
+    "dag",
+    "agent",
+    "akv",
+    "kv-cache",
+    "deterministic",
+    "checkpoint",
+    "replay",
+    "benchmark",
+    "ai-workflow",
+    "orchestration",
+    "vulnerability-triage",
+    "database-incident",
+    "sglang",
+    "llm-agent",
+    "workflow-engine",
+    "cache-management",
+    "reproducible-ai",
+    "audit-trail",
+]
 classifiers = [
-    "Programming Language :: Python :: 3",
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
     "License :: OSI Approved :: Apache Software License 2.0",
     "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Application Frameworks",
+    "Topic :: System :: Distributed Computing",
 ]
 dependencies = [
     "pydantic>=2.0",
@@ -26,9 +55,19 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.1.0",
+    "mypy>=1.0",
 ]
 bench = []
 gpu = []
+
+[project.urls]
+Homepage = "https://github.com/Solomon216/CacheFlow"
+Repository = "https://github.com/Solomon216/CacheFlow"
+Issues = "https://github.com/Solomon216/CacheFlow/issues"
+Documentation = "https://github.com/Solomon216/CacheFlow/tree/main/docs"
+Changelog = "https://github.com/Solomon216/CacheFlow/releases"
 
 [project.scripts]
 cacheflow = "cacheflow.cli:main"

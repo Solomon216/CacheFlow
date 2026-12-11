@@ -1,1 +1,37 @@
-* @SOLOMON
+# CacheFlow Code Owners
+# These users/teams will be automatically requested for review on PRs touching these paths.
+
+# Global owners (review all PRs)
+* @Solomon216
+
+# Core runtime
+/cacheflow/src/cacheflow/ @Solomon216
+
+# CLI
+/cacheflow/src/cacheflow/cli.py @Solomon216
+
+# Workflows
+/cacheflow/src/cacheflow/examples/ @Solomon216
+
+# Benchmarks
+/benchmarks/ @Solomon216
+
+# Documentation
+/docs/ @Solomon216
+/mkdocs.yml @Solomon216
+
+# CI/CD
+/.github/workflows/ @Solomon216
+/.github/dependabot.yml @Solomon216
+
+# Configuration
+/pyproject.toml @Solomon216
+/README.md @Solomon216
+/CONTRIBUTING.md @Solomon216
+/CHANGELOG.md @Solomon216
+
+# Tests
+/tests/ @Solomon216
+
+# Fixtures
+/fixtures/ @Solomon216

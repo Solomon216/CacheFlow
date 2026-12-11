@@ -1,0 +1,31 @@
+---
+name: Question / Discussion
+about: Ask a question, seek clarification, or start a discussion
+title: "[Question]: "
+labels: question
+assignees: ""
+---
+
+## Question
+
+What would you like to know or discuss?
+
+## Context
+
+Why are you asking? What are you trying to achieve?
+
+## What You've Tried
+
+- Documentation checked: [ ] Getting Started [ ] Capabilities [ ] Architecture [ ] Use Cases
+- Search performed: (keywords used)
+
+## Environment (if relevant)
+
+- OS:
+- Python version:
+- CacheFlow version:
+- Workflow: (e.g., vulntriage, db_incident, custom)
+
+---
+
+**Note**: For general questions, consider using [GitHub Discussions](https://github.com/Solomon216/CacheFlow/discussions) instead — it's better for open-ended conversations and helps build searchable knowledge.

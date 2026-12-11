@@ -4,14 +4,18 @@ on:
   push:
     branches: [ main, master ]
   pull_request:
+  schedule:
+    # Run weekly to catch dependency issues early
+    - cron: '0 0 * * 0'
 
 jobs:
   test:
+    name: Test (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.12"]
+        python-version: ["3.12", "3.13"]
 
     steps:
       - name: Check out repository
@@ -21,6 +25,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+          cache: pip
 
       - name: Install dependencies
         run: |
@@ -34,9 +39,79 @@ jobs:
           cacheflow benchmark --config benchmarks/workloads/synthetic.yaml --out benchmarks/results
           cacheflow analyze-db --schema demo --connection "sqlite:///:memory:" --out artifacts/db-demo
 
+      - name: Run unit tests
+        run: |
+          python -m pytest tests/ -v --tb=short
+
       - name: Upload benchmark artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: benchmark-summary
+          name: benchmark-summary-${{ matrix.python-version }}
           path: benchmarks/results/
+          retention-days: 7
+
+  lint:
+    name: Lint & Type Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install lint dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install ruff mypy
+
+      - name: Run Ruff (lint)
+        run: |
+          ruff check cacheflow/ tests/ --output-format=github
+
+      - name: Run Ruff (format check)
+        run: |
+          ruff format cacheflow/ tests/ --check
+
+      - name: Run MyPy (type check)
+        run: |
+          mypy cacheflow/ --ignore-missing-imports
+
+  build:
+    name: Build Package
+    runs-on: ubuntu-latest
+    needs: [test, lint]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build dependencies
+        run: |
+          python -m pip install --upgrade pip build twine
+
+      - name: Build package
+        run: |
+          python -m build
+
+      - name: Validate package
+        run: |
+          twine check dist/*
+
+      - name: Upload distribution artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          retention-days: 30
