@@ -9,9 +9,9 @@ description = "Deterministic AI workflow runtime with AKV KV-cache management, c
 readme = "README.md"
 requires-python = ">=3.12"
 license = {text = "Apache-2.0"}
-authors = [{name = "CacheFlow Contributors"}]
+authors = [{name = "CacheFlow Contributors", email = "solomonparthi3@gmail.com"}]
 maintainers = [
-    {name = "Solomon216", url = "https://github.com/Solomon216"}
+    {name = "Solomon216", email = "solomonparthi3@gmail.com"}
 ]
 keywords = [
     "dag",
