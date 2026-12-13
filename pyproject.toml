@@ -57,7 +57,7 @@ dev = [
     "pytest>=7.4",
     "pytest-cov>=4.1",
     "ruff>=0.17.6",
-    "mypy>=1.0",
+    "mypy>=2.4.1",
 ]
 bench = []
 gpu = []
